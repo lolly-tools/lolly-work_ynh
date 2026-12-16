@@ -1,6 +1,6 @@
 ## What the package does
 
-It installs the Lolly Work control plane (a Node 24 service on a local port, behind the domain's nginx) with a PostgreSQL database, and the prebuilt Lolly web app the server serves at `/`. The server's configuration is `instance.json` in the install directory, its secrets are in `.env` beside it, and the instance pack (brand, tools, catalog) lives in the data directory. The full documentation the server ships is at `/admin#/docs` on your instance.
+It installs the Lolly Work control plane (a Node 24 service on a local port, behind the domain's nginx) with a PostgreSQL database, and the prebuilt Lolly web app the server serves at `/`. The server's configuration is `instance.json` in the install directory, its secrets are in `.env` beside it, and the instance pack (brand, tools, catalog) lives in the data directory. The full documentation the server ships is at `/info/` on your instance.
 
 ## Sign-in and roles
 
@@ -19,7 +19,9 @@ Change roles in **Users › Groups and permissions**; the change applies at the 
 
 ## The brand
 
-The instance starts with the neutral starter brand and the full community tool set, copied from the web app into `<data dir>/pack`. To use your own brand: import design tokens from the console, or replace that directory with your own pack (the same `tools/` and `catalog/` layout the Lolly repository builds) and restart the service. An upgrade never touches the pack once it exists.
+The instance starts with the neutral starter brand and the full community tool set, copied from the web app into `<data dir>/pack`. Because that seeded pack carries a publisher signature (`catalog/tools/index.sig.json`), its directory tree is marked read-only so local scripts cannot edit signed files in place.
+
+To use your own brand without touching the signed pack in place, import design tokens or publish assets from the console, or connect a Nextcloud folder below. To replace the directory with a custom pack built by `scripts/build-instance-pack.ts` (which drops the build-time `catalog/tools/index.sig.json`), swap `<data dir>/pack` as a whole directory, run `lw catalog accept --reset` if the replacement keeps the same generation, and restart the service. An upgrade never replaces `<data dir>/pack` once it exists.
 
 ## Config panel
 
